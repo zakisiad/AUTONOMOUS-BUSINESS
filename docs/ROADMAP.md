@@ -9,13 +9,13 @@ This roadmap is milestone-based. A checkbox is marked complete only after implem
 - [x] Add environment variable validation and example file
 - [x] Add lint, typecheck, test, and build scripts
 - [x] Add GitHub Actions CI workflow (first run pending)
-- [ ] Add contribution and security reporting guidance
+- [x] Add contribution and security reporting guidance
 
 **Current state:** initial Next.js App Router scaffold, TypeScript, ESLint, Vitest, environment parsing, a basic landing page, and CI workflow are committed. A clean dependency install, generated lockfile, and passing CI run are still required before Milestone 0 is accepted.
 
 ## Milestone 1 — Identity and organizations
 
-- [ ] Supabase Auth integration (schema foundation only; sign-in UI/server session not yet implemented)
+- [x] Supabase Auth integration (email/password UI, PKCE callback, SSR cookie clients, Next.js 16 proxy; requires project credentials for live verification)
 - [x] Profile and organization schema with atomic organization creation function
 - [x] Membership roles: owner, admin, member
 - [x] Initial database migration and RLS policies
