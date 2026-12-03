@@ -1,28 +1,28 @@
 # MVP Roadmap — AUTONOMOUS BUSINESS
 
-This roadmap is milestone-based. Time estimates are provisional and depend on runtime/provider validation.
+This roadmap is milestone-based. A checkbox is marked complete only after implementation and verification, not merely after files are committed.
 
 ## Milestone 0 — Repository and engineering foundation
 
-- [ ] Define product and architecture documentation
-- [ ] Add app scaffold and package manager lockfile
-- [ ] Add environment variable validation and example file
-- [ ] Add lint, typecheck, test, and build scripts
-- [ ] Add GitHub Actions CI
+- [x] Define product and architecture documentation
+- [ ] Add app scaffold and package manager lockfile (scaffold committed; lockfile still required)
+- [x] Add environment variable validation and example file
+- [x] Add lint, typecheck, test, and build scripts
+- [x] Add GitHub Actions CI workflow (first run pending)
 - [ ] Add contribution and security reporting guidance
 
-**Acceptance:** clean install, checks run locally and in CI, no secrets committed.
+**Current state:** initial Next.js App Router scaffold, TypeScript, ESLint, Vitest, environment parsing, a basic landing page, and CI workflow are committed. A clean dependency install, generated lockfile, and passing CI run are still required before Milestone 0 is accepted.
 
 ## Milestone 1 — Identity and organizations
 
-- [ ] Supabase Auth integration
-- [ ] Profile and organization creation
-- [ ] Membership roles: owner, admin, member
-- [ ] Database migrations
-- [ ] RLS policies and tenant isolation tests
+- [ ] Supabase Auth integration (schema foundation only; sign-in UI/server session not yet implemented)
+- [x] Profile and organization schema with atomic organization creation function
+- [x] Membership roles: owner, admin, member
+- [x] Initial database migration and RLS policies
+- [ ] RLS tenant-isolation integration tests (must run against a disposable Supabase database)
 - [ ] Organization switcher and onboarding UI
 
-**Acceptance:** two test users in separate organizations cannot read or mutate each other's tenant records, including through direct API calls.
+**Current state:** database foundation is committed but has not been applied to a Supabase project or tested with two real authenticated users. Do not treat tenant isolation as verified until those tests pass.
 
 ## Milestone 2 — Goals, planning, and task engine
 
