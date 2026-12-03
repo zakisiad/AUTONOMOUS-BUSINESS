@@ -43,9 +43,9 @@ Technology choices are proposals until validated against current SDK support, de
 
 ## Development status
 
-**Stage:** Initial application and identity foundation committed; verification is in progress.
+**Stage:** Initial application, authentication, and organization onboarding implemented; CI verification is in progress.
 
-The repository now contains a Next.js App Router scaffold, typed environment parsing, lint/typecheck/test/build scripts, a CI workflow, an initial Supabase organization/membership migration with RLS policies, and a minimal landing page. Authentication UI, tenant-isolation integration tests, agent execution, billing, and external business actions are not implemented yet. The first CI run and lockfile generation remain outstanding.
+The repository contains a Next.js App Router application, email/password sign-in and sign-up, cookie-based Supabase SSR sessions, a protected dashboard, organization creation and listing, a database-backed tenant membership model, RLS policies, role checks, and automated quality checks. Agent execution, tenant-isolation integration tests against a live Supabase project, billing, and external business actions are not implemented yet. A live Supabase project is required to verify the database migration end to end.
 
 ## Safety and trust
 

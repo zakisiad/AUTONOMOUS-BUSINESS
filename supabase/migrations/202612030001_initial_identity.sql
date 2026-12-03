@@ -133,10 +133,10 @@ create policy "Owners can add organization memberships"
 on public.memberships for insert to authenticated
 with check (public.has_org_role(organization_id, array['owner']));
 
-create policy "Admins can add non-owner memberships"
+create policy "Admins can add member memberships"
 on public.memberships for insert to authenticated
 with check (
-  role in ('admin', 'member')
+  role = 'member'
   and public.has_org_role(organization_id, array['owner', 'admin'])
 );
 
