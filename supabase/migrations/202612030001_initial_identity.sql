@@ -90,7 +90,14 @@ end;
 $$;
 
 revoke all on function public.create_organization(text, text) from public;
+revoke all on function public.create_organization(text, text) from anon;
 grant execute on function public.create_organization(text, text) to authenticated;
+
+grant usage on schema public to authenticated;
+revoke all on table public.profiles, public.organizations, public.memberships from anon;
+grant select, insert, update on table public.profiles to authenticated;
+grant select, update on table public.organizations to authenticated;
+grant select, insert, update on table public.memberships to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.organizations enable row level security;
