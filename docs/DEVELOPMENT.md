@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 22.13 or newer
 - npm 10 or newer
 - A Supabase project for authenticated database workflows
 

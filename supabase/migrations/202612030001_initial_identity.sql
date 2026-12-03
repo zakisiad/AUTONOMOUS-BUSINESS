@@ -97,7 +97,7 @@ grant usage on schema public to authenticated;
 revoke all on table public.profiles, public.organizations, public.memberships from anon;
 grant select, insert, update on table public.profiles to authenticated;
 grant select, update on table public.organizations to authenticated;
-grant select, insert, update on table public.memberships to authenticated;
+grant select, insert on table public.memberships to authenticated;
 
 alter table public.profiles enable row level security;
 alter table public.organizations enable row level security;
@@ -129,16 +129,18 @@ create policy "Members can read organization memberships"
 on public.memberships for select to authenticated
 using (public.is_org_member(organization_id));
 
-create policy "Owners and admins can add memberships"
+create policy "Owners can add organization memberships"
 on public.memberships for insert to authenticated
-with check (public.has_org_role(organization_id, array['owner', 'admin']));
-
-create policy "Owners can update memberships"
-on public.memberships for update to authenticated
-using (public.has_org_role(organization_id, array['owner']))
 with check (public.has_org_role(organization_id, array['owner']));
 
--- Deliberately no client-side delete policy for organizations or memberships.
--- Invitations and owner transfer will be implemented through audited server actions.
+create policy "Admins can add non-owner memberships"
+on public.memberships for insert to authenticated
+with check (
+  role in ('admin', 'member')
+  and public.has_org_role(organization_id, array['owner', 'admin'])
+);
+
+-- No client-side UPDATE or DELETE is granted on memberships. Role changes,
+-- invitations, owner transfer, and removals require audited server-side flows.
 
 commit;
