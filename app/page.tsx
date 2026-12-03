@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <main className="shell">
       <nav className="nav">
-        <a className="brand" href="/">AUTONOMOUS<span> BUSINESS</span></Link>
+        <Link className="brand" href="/">AUTONOMOUS<span> BUSINESS</span></Link>
         <span className="status">PRIVATE BETA FOUNDATION</span>
       </nav>
 
