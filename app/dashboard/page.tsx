@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -15,7 +16,7 @@ export default async function DashboardPage() {
   return (
     <main className="shell dashboard-shell">
       <nav className="nav">
-        <a className="brand" href="/">AUTONOMOUS<span> BUSINESS</span></a>
+        <a className="brand" href="/">AUTONOMOUS<span> BUSINESS</span></Link>
         <span className="status">AUTHENTICATED WORKSPACE</span>
       </nav>
       <section className="hero">
